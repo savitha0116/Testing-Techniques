@@ -1,0 +1,73 @@
+                      State Transition Testing:
+
+ Focuses on transitions between states of a system
+ Tests how system behaves when state changes
+ Typically used for systems with complex state changes
+ Tests:
+    Valid transitions
+    Invalid transitions 
+    Boundary conditions
+                Use Case Testing:
+ Focuses on interactions between user and system
+ Tests system functionality based on user scenarios
+ Typically used for systems with complex user interactions
+ Tests:
+     Main flow
+     Alternate flows
+     Exception flows
+  Focus: State Transition Testing focuses on state changes, Use Case Testing focuses on user interactions.
+  Approach: State Transition Testing is more technical, Use Case Testing is more user-centric.
+
+                       Usecase Diagram for Banking
+
+
+                       +---------------------------+
+                       |       Banking System      |
+                       +---------------------------+
+                         /                       \
+                        /                         \
+               (User)                               (Admin)
+                 |                                      |
+     --------------------------------        --------------------------------
+     |              |              |        |                |              |
+ [Register]     [Login]     [Check Balance] [Register]    [Login]     [Delete Account]
+                                   |                                       |
+                             [Transfer Funds]                        [Update Account]
+
+
+                        State Transition Testing
+
+State Transition Testing is a black-box testing technique used to test how a system behaves as it transitions from one state to another based on events, inputs, or conditions.
+The system's output depends on the sequence of events.
+The same input can lead to different outcomes depending on the current state.
+There are rules like "valid/invalid transition.
+
+
+
+State Transition Table for a Shopping Site:
+
+
+| **Current State**     |    **Event **        |   **Next State**      |      **Output**               |
+| --------------------- | -------------------- | --------------------- | ------------------------------------------ |
+| **Logged Out**        | User logs in valid   | Logged In             | User dashboard displayed                   |
+| Logged Out            | Browse products      | Browsing Products     | Product catalog shown                      |
+| Logged Out            | Add to cart          | Logged Out            | Error: Login or continue as guest required |
+| Logged Out            | Attempt checkout     | Logged Out            | Error: Must log in first                   |
+| **Logged In**         | Browse products      | Browsing Products     | Product catalog shown                      |
+| Logged In             | Logout               | Logged Out            | User logged out                            |
+| Logged In             | View cart            | Cart Empty            | Empty cart displayed                       |
+| **Browsing Products** | Add item to cart     | Cart with Items       | Item added to cart                         |
+| Browsing Products     | Logout               | Logged Out            | Logs out and returns to home               |
+| Browsing Products     | Go to cart           | Cart with Items/Empty | Displays cart depending on items           |
+| **Cart with Items**   | Add more items       | Cart with Items       | Cart updated                               |
+| Cart with Items       | Remove all items     | Browsing Products     | Cart empty → return to browsing            |
+| Cart with Items       | Proceed to checkout  | Checkout Started      | Checkout page displayed                    |
+| Cart with Items       | Logout               | Logged Out            | Cart cleared → logged out                  |
+| **Checkout Started**  | Confirm checkout     | Payment Pending       | Redirect to payment gateway                |
+| Checkout Started      | Cancel checkout      | Cart with Items       | Return to cart                             |
+| Checkout Started      | Logout               | Logged Out            | Checkout cancelled; user logged out        |
+| **Payment Pending**   | Payment success      | Order Placed          | Order confirmation page                    |
+| Payment Pending       | Payment failed       | Checkout Started      | Return to checkout with error              |
+| Payment Pending       | Cancel payment       | Cart with Items       | Payment cancelled → back to cart           |
+| **Order Placed**      | Continue shopping    | Browsing Products     | Redirect to product catalog                |
+| Order Placed          | Logout               | Logged Out            | User logged out                            |
